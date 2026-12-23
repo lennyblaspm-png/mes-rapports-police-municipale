@@ -87,8 +87,11 @@ export default async function ReportPage({ params, searchParams }: Props) {
       <div className="rapport-document">
       <header className="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-2 pb-5">
         <div>
-          <h1 className="titre text-[clamp(3.25rem,9vw,5rem)]">{def.title}</h1>
-          <p className="numero mt-1 text-[2rem]">N° {report.reference}</p>
+          <div>
+            <p className="rapport-surtitre">POLICE MUNICIPALE · {def.code}</p>
+            <h1 className="rapport-titre">{def.title}</h1>
+            <p className="rapport-reference-principale">N° {report.reference}</p>
+          </div>
         </div>
         <p
           className={`tampon ${justFiled ? "tampon-neuf" : ""} mr-1 mb-1 text-[2.5rem]`}

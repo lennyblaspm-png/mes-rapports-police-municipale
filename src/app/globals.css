@@ -628,7 +628,8 @@
     grid-template-columns: 13rem minmax(0, 1fr);
     background: #fff;
     color: #171717;
-    box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 0.18);
+    border: 1px solid #888;
+    box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 0.16);
   }
 
   .rapport-entete {
@@ -654,10 +655,17 @@
   .rapport-entete hr { margin: 1.4rem 0; border-color: #9a9a9a; }
   .rapport-reference { font-size: 0.92rem; }
   .rapport-document { min-width: 0; padding: 1.5rem 2rem; }
+  .rapport-titre { margin-top: .2rem; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.025em; text-transform: uppercase; }
+  .rapport-surtitre { color: #555; font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+  .rapport-reference-principale { margin-top: .45rem; color: #444; font-family: var(--font-etroite); font-size: 1.25rem; font-weight: 700; }
+  .rapport-document .tampon { transform: none; border: 1px solid currentColor; border-radius: 2px; padding: .4rem .7rem; font-family: var(--font-sans); font-size: 1rem; line-height: 1.2; mix-blend-mode: normal; mask-image: none; }
+  .rapport-document .tampon span { font-size: .78rem; font-weight: 500; }
   .rapport-document .cadre { border: 0; }
   .rapport-document .case + .case { border-top: 1px solid #b5b5b5; }
   .rapport-document .case-numero { border-color: #b5b5b5; color: #555; }
   .rapport-document .reponse { background: transparent; color: #171717; font-size: 1rem; font-weight: 400; }
+  .rapport-document .case-titre { padding-left: .5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .025em; }
+  .rapport-document .case-numero { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; }
 
   @media (max-width: 42rem) {
     .rapport-officiel { grid-template-columns: 1fr; }
@@ -665,6 +673,7 @@
     .rapport-embleme { grid-row: span 5; width: 4rem; height: 4rem; margin: 0; }
     .rapport-entete p, .rapport-entete hr { margin: 0; }
     .rapport-document { padding: 1rem; }
+    .rapport-document > header { align-items: flex-start; }
   }
 
   /* ---------- Aperçus des questionnaires ---------- */
@@ -826,9 +835,12 @@
   .formulaire-masthead img { width: 5rem; height: 5rem; }
 
   .rapport-officiel { display: grid; grid-template-columns: 13rem minmax(0, 1fr); box-shadow: none; }
+  .rapport-officiel { border: 0; }
   .rapport-entete { border-right: 1px solid #888; padding: 0.5rem; font-size: 8pt; }
   .rapport-embleme { width: 5rem; height: 5rem; }
   .rapport-document { padding: 0.5rem 1rem; }
+  .rapport-document .case { break-inside: avoid; }
+  .rapport-document .rapport-titre { font-size: 24pt; }
   .rapport-document .tampon { font-size: 1.5rem; }
 
   .corps {
