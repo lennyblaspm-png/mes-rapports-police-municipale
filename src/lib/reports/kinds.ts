@@ -157,21 +157,19 @@ export const INTERVENTION_LIEUX = ["Secteur Saint Ouen", "Secteur Aubervilliers"
 
 /** Propositions courantes ; « Autre grade » laisse la saisie libre. */
 export const GRADES = [
-  "Policier adjoint",
-  "Gardien de la paix stagiaire",
-  "Gardien de la paix",
+  "Gardien Stagiaire",
+  "Gardien Titulaire",
+  "Gardien Principale",
   "Brigadier",
-  "Brigadier-chef",
-  "Major",
-  "Lieutenant",
-  "Capitaine",
-  "Commandant",
-  "Commandant divisionnaire",
-  "Commissaire",
-  "Commissaire divisionnaire",
-  "Commissaire général",
-  "Contrôleur général",
-  "Inspecteur général",
+  "Brigadier Chef",
+  "Brigadier Chef Principal",
+  "Chef de service Stagiaire",
+  "Chef de Service",
+  "Chef de Service de classe Supérieur",
+  "Chef de service de classe Exceptionnelle",
+  "Chef de Police",
+  "Directeur Adjoint",
+  "Directeur",
 ];
 
 export const STATUS_LABEL: Record<Status, string> = {
