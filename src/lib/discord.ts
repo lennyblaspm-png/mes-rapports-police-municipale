@@ -139,13 +139,14 @@ export async function readMembership(token: string, maxWait: number): Promise<Me
 
     const member = (await response.json()) as { roles?: string[]; nick?: string | null };
     const roles = member.roles ?? [];
-    if (!roles.includes(discordConfig.requiredRoleId)) continue;
+    const hasReviewerRole = roles.some((role) => discordConfig.reviewerRoleIds.includes(role));
+    const hasAccessRole = roles.includes(discordConfig.requiredRoleId) || hasReviewerRole;
+    if (!hasAccessRole) continue;
     if (!known) await setSetting(memoKey, guild.id);
     return {
       status: "ok",
       hasRole: true,
-      isReviewer:
-        isAdmin(guild) || roles.some((role) => discordConfig.reviewerRoleIds.includes(role)),
+      isReviewer: isAdmin(guild) || hasReviewerRole,
       nick: member.nick ?? null,
     };
   }
