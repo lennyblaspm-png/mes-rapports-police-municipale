@@ -73,6 +73,18 @@ export default async function ReportPage({ params, searchParams }: Props) {
       }
     >
       {justFiled && <CleanUrl />}
+      <article className="rapport-officiel">
+      <aside className="rapport-entete" aria-label="En-tête du rapport">
+        <img src="/logos/police-municipale.png" alt="Police municipale" className="rapport-embleme" />
+        <p>RÉPUBLIQUE FRANÇAISE</p><p>MAIRIE · POLICE MUNICIPALE</p><p>DIRECTION DE LA POLICE MUNICIPALE</p>
+        <hr />
+        <strong>{def.title.toLocaleUpperCase("fr-FR")}</strong>
+        <p className="rapport-reference">N° {report.reference}</p>
+        <p>Date : {formatShort(report.occurredAt)}</p>
+        <p>Agent : {report.agentName}</p>
+        <p>RIO : {report.rio}</p>
+      </aside>
+      <div className="rapport-document">
       <header className="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-2 pb-5">
         <div>
           <h1 className="titre text-[clamp(3.25rem,9vw,5rem)]">{def.title}</h1>
@@ -116,6 +128,8 @@ export default async function ReportPage({ params, searchParams }: Props) {
       <div className="mt-4 hidden print:block">
         <History report={report} />
       </div>
+      </div>
+      </article>
     </Sheet>
   );
 }

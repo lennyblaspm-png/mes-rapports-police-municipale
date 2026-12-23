@@ -613,6 +613,51 @@
     color: var(--color-encre);
   }
 
+  /* Document formel affiché et imprimé comme un procès-verbal. */
+  .rapport-officiel {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    background: #fff;
+    color: #171717;
+    box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 0.18);
+  }
+
+  .rapport-entete {
+    border-right: 1px solid #8a8a8a;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .rapport-embleme {
+    display: block;
+    width: 7rem;
+    height: 7rem;
+    object-fit: contain;
+    margin: 0 auto 1.2rem;
+  }
+
+  .rapport-entete p { margin-top: 0.8rem; }
+  .rapport-entete hr { margin: 1.4rem 0; border-color: #9a9a9a; }
+  .rapport-reference { font-size: 0.92rem; }
+  .rapport-document { min-width: 0; padding: 1.5rem 2rem; }
+  .rapport-document .cadre { border: 0; }
+  .rapport-document .case + .case { border-top: 1px solid #b5b5b5; }
+  .rapport-document .case-numero { border-color: #b5b5b5; color: #555; }
+  .rapport-document .reponse { background: transparent; color: #171717; font-size: 1rem; font-weight: 400; }
+
+  @media (max-width: 42rem) {
+    .rapport-officiel { grid-template-columns: 1fr; }
+    .rapport-entete { display: grid; grid-template-columns: 4rem 1fr; align-items: center; gap: 0.25rem 0.8rem; border-right: 0; border-bottom: 1px solid #8a8a8a; padding: 0.75rem; text-align: left; }
+    .rapport-embleme { grid-row: span 5; width: 4rem; height: 4rem; margin: 0; }
+    .rapport-entete p, .rapport-entete hr { margin: 0; }
+    .rapport-document { padding: 1rem; }
+  }
+
   /* ---------- Aperçus des questionnaires ---------- */
 
   .mini-case {
@@ -765,6 +810,12 @@
     --papier: #fff;
     display: block;
   }
+
+  .rapport-officiel { display: grid; grid-template-columns: 13rem minmax(0, 1fr); box-shadow: none; }
+  .rapport-entete { border-right: 1px solid #888; padding: 0.5rem; font-size: 8pt; }
+  .rapport-embleme { width: 5rem; height: 5rem; }
+  .rapport-document { padding: 0.5rem 1rem; }
+  .rapport-document .tampon { font-size: 1.5rem; }
 
   .corps {
     padding: 0;
