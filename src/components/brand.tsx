@@ -16,7 +16,6 @@ export function Brand() {
         />
       </svg>
       <span className="titre text-[2rem]">Registre</span>
-      <Image src="/logos/93rp.png" alt="93 RP" width={40} height={40} className="ml-2 h-9 w-9 object-contain" />
       <Image src="/logos/discord-93rp.png" alt="discord.gg/93rp" width={120} height={42} className="hidden h-8 w-28 object-contain sm:block" />
     </span>
   );
