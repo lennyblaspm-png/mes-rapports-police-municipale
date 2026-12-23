@@ -16,7 +16,7 @@ Copiez `.env.example` vers `.env.local` pour le développement local. En product
 | `APP_URL` | `https://mes-rapports-police-municipale.vercel.app` |
 | `UPLOAD_MAX_MB` | Taille limite d’une vidéo, 500 par défaut |
 
-Générez aussi un secret aléatoire pour `SESSION_SECRET` si vous faites évoluer la protection des sessions ; actuellement le chiffrement des jetons est dérivé du secret Discord.
+Le chiffrement des jetons de session est dérivé de `DISCORD_CLIENT_SECRET` ; changez ce secret uniquement après avoir prévu une nouvelle connexion des membres.
 
 ## Déploiement Vercel
 
