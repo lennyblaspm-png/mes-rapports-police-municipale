@@ -34,7 +34,7 @@ export function Sheet({
   const holes = <span className="perforation hors-impression" aria-hidden />;
   const body = <div className="corps">{children}</div>;
   return (
-    <div className="feuille feuille-page" data-kind={kind}>
+    <div className={`feuille feuille-page ${progress ? "formulaire-officiel" : ""}`} data-kind={kind}>
       {progress ? (
         <>
           <div className="souche souche-suivie hors-impression">{stub}</div>

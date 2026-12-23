@@ -178,6 +178,15 @@
     --papier: var(--color-bleu);
   }
 
+  .formulaire-officiel { --papier: #fff; background: #fff; color: #171717; }
+  .formulaire-officiel .corps { background: #fff; color: #171717; }
+  .formulaire-officiel .cadre { border-color: #777; }
+  .formulaire-officiel .case + .case { border-color: #bbb; }
+  .formulaire-officiel .case-numero { border-color: #bbb; color: #444; }
+  .formulaire-officiel .numero { color: #333; }
+  .formulaire-masthead { display: grid; justify-items: center; gap: .55rem; margin-bottom: 1.5rem; text-align: center; font-size: .75rem; line-height: 1.25; text-transform: uppercase; }
+  .formulaire-masthead img { width: 7rem; height: 7rem; object-fit: contain; }
+
   /* Les trous laissent voir le bureau. */
   .perforation {
     display: block;
@@ -810,6 +819,11 @@
     --papier: #fff;
     display: block;
   }
+
+  .formulaire-officiel { display: grid; grid-template-columns: 14rem minmax(0, 1fr); background: #fff; }
+  .formulaire-officiel .souche { border-right: 1px solid #888; color: #171717; }
+  .formulaire-officiel .corps { padding: 1.5rem 2rem; }
+  .formulaire-masthead img { width: 5rem; height: 5rem; }
 
   .rapport-officiel { display: grid; grid-template-columns: 13rem minmax(0, 1fr); box-shadow: none; }
   .rapport-entete { border-right: 1px solid #888; padding: 0.5rem; font-size: 8pt; }

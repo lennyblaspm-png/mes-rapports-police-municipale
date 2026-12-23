@@ -336,6 +336,11 @@ export function ReportForm({ kind, userId, initial, identityKnown, isReviewer, m
 
   const stub = (
     <nav aria-label="Avancement du rapport">
+      <div className="formulaire-masthead">
+        <img src="/logos/police-municipale.png" alt="Police municipale" />
+        <strong>POLICE MUNICIPALE</strong>
+        <span>Direction de la police municipale</span>
+      </div>
       <p className="titre mb-6 hidden text-[6.5rem] leading-[0.75]! min-[60rem]:block" aria-hidden>
         {def.code}
       </p>
