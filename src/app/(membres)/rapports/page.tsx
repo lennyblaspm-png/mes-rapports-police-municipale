@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Ledger } from "@/components/ledger";
 import { SearchBox } from "@/components/report/search-box";
 import { Cross } from "@/components/sheet";
-import { requireMember } from "@/lib/guard";
+import { requireReviewer } from "@/lib/guard";
 import { KIND_LIST, asKind, asStatus } from "@/lib/reports/kinds";
 import { listReports } from "@/lib/reports/store";
 import type { Status } from "@/lib/reports/types";
@@ -26,7 +26,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const asked = new URLSearchParams(
     Object.entries(raw).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
   );
-  const user = await requireMember(`/rapports${asked.size > 0 ? `?${asked}` : ""}`);
+  const user = await requireReviewer(`/rapports${asked.size > 0 ? `?${asked}` : ""}`);
   const kind = asKind(raw.type);
   const status = asStatus(raw.statut);
   const q = (asked.get("q") ?? "").slice(0, 100);

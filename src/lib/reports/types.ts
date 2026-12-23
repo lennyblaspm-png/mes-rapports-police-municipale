@@ -25,7 +25,9 @@ export type ShootingAnswers = {
 };
 
 export type InterventionAnswers = {
-  intervention: string;
+  motif: string;
+  resume: string;
+  lieu: string[];
   renfort: boolean;
 };
 

@@ -9,6 +9,9 @@ export type QuestionId =
   | "video"
   | "circonstances"
   | "intervention"
+  | "motif"
+  | "resume"
+  | "lieu"
   | "renfort"
   | "qualification"
   | "explicatif"
@@ -91,11 +94,9 @@ export const KINDS: Record<Kind, KindDef> = {
     short: "Intervention",
     questions: [
       identity,
-      {
-        id: "intervention",
-        label: "Intervention rencontrée",
-        short: "Intervention rencontrée",
-      },
+      { id: "motif", label: "Motif de l’intervention", short: "Motif" },
+      { id: "resume", label: "Résumé bref de l’intervention", short: "Résumé" },
+      { id: "lieu", label: "Lieu de l’intervention", short: "Lieu" },
       { id: "renfort", label: "Renfort TN93", short: "Renfort TN93" },
       dateTime,
     ],
@@ -149,6 +150,10 @@ export const QUALIFICATIONS: { value: Qualification; label: string; full: string
   { value: "APJ", label: "APJ", full: "Agent de police judiciaire" },
   { value: "APJA", label: "APJA", full: "Agent de police judiciaire adjoint" },
 ];
+
+export const INTERVENTION_MOTIFS = ["Braquage de supérette", "Braquage ATM", "Braquage de banque", "Braquage de bijouterie", "Braquage de locker", "Prise d’otage", "Refus d’obtempérer", "Vol à main armée", "Violence volontaire", "VIF"];
+export const INTERVENTION_LIEUX = ["Secteur Saint Ouen", "Secteur Aubervilliers", "Secteur Bobigny", "Secteur Saint Denis", "Secteur Stains", "Secteur Aulnay-Sous-Bois", "Secteur Epinay sur Seine", "Secteur Argenteuil", "Secteur Villepinte", "Quartier Les 3000", "Cité Athéna", "Cité Busserine", "Cité Beudautte", "Cité Goutte-d'Or", "Cité Rose", "Quartier Courneuve", "Cité Les Quatres Tours", "Cité Epinay sur Seine", "Cité Barbes BA", "Cité Barbes BB"];
+
 
 /** Propositions courantes ; « Autre grade » laisse la saisie libre. */
 export const GRADES = [

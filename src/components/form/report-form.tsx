@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { Cross, QuestionBox, Sheet } from "@/components/sheet";
 import { dateToParisInput } from "@/lib/dates";
 import { clearDraft, draftKeyOf, readDraft, writeDraft, type VideoMeta } from "@/lib/draft";
-import { KINDS, QUALIFICATIONS, WEAPONS, type QuestionId } from "@/lib/reports/kinds";
+import { INTERVENTION_LIEUX, INTERVENTION_MOTIFS, KINDS, QUALIFICATIONS, WEAPONS, type QuestionId } from "@/lib/reports/kinds";
 import type { Kind } from "@/lib/reports/types";
 import {
   isAnswered,
@@ -24,19 +24,20 @@ import { useVideoUpload } from "./use-video-upload";
 import { VideoField } from "./video-field";
 
 const VIDEO_FAILED = "La vidéo n’est pas partie. Réessayez, ou continuez sans vidéo.";
-const LONG_ANSWERS: QuestionId[] = ["circonstances", "intervention", "explicatif"];
+const LONG_ANSWERS: QuestionId[] = ["circonstances", "intervention", "resume", "explicatif"];
 
 type Props = {
   kind: Kind;
   userId: string;
   initial: FormValues;
   identityKnown: boolean;
+  isReviewer: boolean;
   maxVideoBytes: number;
   /** Présent quand l'agent corrige un rapport déjà déposé. */
   edit?: { id: string; reference: string; note: string | null; video: VideoMeta | null };
 };
 
-export function ReportForm({ kind, userId, initial, identityKnown, maxVideoBytes, edit }: Props) {
+export function ReportForm({ kind, userId, initial, identityKnown, isReviewer, maxVideoBytes, edit }: Props) {
   const def = KINDS[kind];
   const router = useRouter();
   const draftKey = edit ? null : draftKeyOf(userId, kind);
@@ -152,7 +153,7 @@ export function ReportForm({ kind, userId, initial, identityKnown, maxVideoBytes
         if (draftKey) clearDraft(draftKey);
         touched.current = false;
         // Le bouton reste occupé jusqu'à l'affichage du rapport.
-        router.push(`/rapports/${body.id}?depose=1`);
+        router.push(isReviewer ? `/rapports/${body.id}?depose=1` : "/deposer");
         router.refresh();
         return;
       }
@@ -272,6 +273,9 @@ export function ReportForm({ kind, userId, initial, identityKnown, maxVideoBytes
         onChange={(intervention) => update({ intervention })}
       />
     ),
+    motif: () => <div className="grid gap-3 sm:grid-cols-2">{INTERVENTION_MOTIFS.map((motif) => <Choice key={motif} type="radio" name="motif" checked={values.motif === motif} invalid={Boolean(errors.motif)} onChange={() => update({ motif })}>{motif}</Choice>)}</div>,
+    resume: () => <LongTextField id="resume" value={values.resume} invalid={Boolean(errors.resume)} placeholder="Résumé bref des faits et de l’intervention…" onChange={(resume) => update({ resume })} />,
+    lieu: () => <div className="grid gap-3 sm:grid-cols-2">{INTERVENTION_LIEUX.map((lieu) => <Choice key={lieu} type="checkbox" name="lieu" checked={values.lieu.includes(lieu)} invalid={Boolean(errors.lieu)} onChange={(checked) => update({ lieu: checked ? [...values.lieu, lieu] : values.lieu.filter((value) => value !== lieu) })}>{lieu}</Choice>)}</div>,
     renfort: () => (
       <YesNoField
         name="renfort"

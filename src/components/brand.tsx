@@ -1,6 +1,9 @@
+import Image from "next/image";
+
 export function Brand() {
   return (
     <span className="flex items-center gap-2">
+      <Image src="/logos/police-municipale.png" alt="Police municipale" width={38} height={38} className="h-9 w-9 object-contain" />
       <svg viewBox="4 4 30 32" className="h-9 w-9 flex-none" aria-hidden>
         <rect x="14" y="6" width="17" height="23" fill="#a9d7e8" transform="rotate(12 22.5 17.5)" />
         <rect x="11" y="7" width="17" height="23" fill="#f4dc78" transform="rotate(2 19.5 18.5)" />
@@ -13,6 +16,8 @@ export function Brand() {
         />
       </svg>
       <span className="titre text-[2rem]">Registre</span>
+      <Image src="/logos/93rp.png" alt="93 RP" width={40} height={40} className="ml-2 h-9 w-9 object-contain" />
+      <Image src="/logos/discord-93rp.png" alt="discord.gg/93rp" width={120} height={42} className="hidden h-8 w-28 object-contain sm:block" />
     </span>
   );
 }

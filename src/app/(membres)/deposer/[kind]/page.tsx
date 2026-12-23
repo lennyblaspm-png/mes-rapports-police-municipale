@@ -30,6 +30,7 @@ export default async function NewReportPage({ params }: Props) {
       userId={user.id}
       initial={initial}
       identityKnown={user.identity !== null}
+      isReviewer={user.isReviewer}
       maxVideoBytes={maxVideoBytes}
     />
   );

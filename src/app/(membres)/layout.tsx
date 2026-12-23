@@ -25,7 +25,7 @@ export default async function MembersLayout({ children }: { children: ReactNode 
           >
             <Brand />
           </Link>
-          <NavLinks toReview={await countToReview(user)} />
+          <NavLinks toReview={user.isReviewer ? await countToReview(user) : 0} isReviewer={user.isReviewer} />
           <div className="ml-auto flex items-center gap-4">
             <Avatar user={user} />
             <LogoutForm />

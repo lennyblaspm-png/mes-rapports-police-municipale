@@ -10,6 +10,12 @@ export async function requireMember(path: string): Promise<CurrentUser> {
   return user;
 }
 
+export async function requireReviewer(path: string): Promise<CurrentUser> {
+  const user = await requireMember(path);
+  if (!user.isReviewer) redirect("/deposer");
+  return user;
+}
+
 /** Routes d'API : renvoie soit l'utilisateur, soit la réponse d'erreur. */
 export async function apiMember(request: Request): Promise<CurrentUser | Response> {
   if (request.method !== "GET" && !isSameOrigin(request)) {

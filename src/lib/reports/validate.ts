@@ -1,5 +1,5 @@
 import { parisInputToDate } from "../dates";
-import { QUALIFICATIONS, WEAPONS, type QuestionId } from "./kinds";
+import { INTERVENTION_LIEUX, INTERVENTION_MOTIFS, QUALIFICATIONS, WEAPONS, type QuestionId } from "./kinds";
 import type {
   Answers,
   Identity,
@@ -28,6 +28,9 @@ export type FormValues = {
   videoLien: string;
   circonstances: string;
   intervention: string;
+  motif: string;
+  resume: string;
+  lieu: string[];
   renfort: YesNo;
   qualification: string;
   explicatif: string;
@@ -80,6 +83,9 @@ export function emptyValues(date: string, identity?: Identity | null): FormValue
     videoLien: "",
     circonstances: "",
     intervention: "",
+    motif: "",
+    resume: "",
+    lieu: [],
     renfort: "",
     qualification: "",
     explicatif: "",
@@ -212,8 +218,14 @@ export function parseReport(kind: Kind, raw: unknown): ParseResult {
       circonstances: longText("circonstances", "Expliquez les circonstances."),
     };
   } else if (kind === "intervention") {
+    const motif = INTERVENTION_MOTIFS.includes(clean(input.motif)) ? clean(input.motif) : "";
+    if (!motif) errors.motif = "Choisissez un motif d’intervention.";
+    const lieux = Array.isArray(input.lieu) ? input.lieu.filter((v): v is string => typeof v === "string" && INTERVENTION_LIEUX.includes(v)) : [];
+    if (!lieux.length) errors.lieu = "Cochez au moins un lieu.";
     answers = {
-      intervention: longText("intervention", "Décrivez l’intervention rencontrée."),
+      motif,
+      resume: longText("resume", "Résumez brièvement l’intervention."),
+      lieu: lieux,
       renfort: yesNo("renfort"),
     };
   } else {
@@ -261,8 +273,10 @@ export function isAnswered(id: QuestionId, values: FormValues, hasVideo: boolean
       return parseSignature(values.signature) !== null;
     case "video":
       return hasVideo || values.videoLien.trim() !== "";
+    case "lieu":
+      return values.lieu.length > 0;
     default:
-      return values[id].trim() !== "";
+      return typeof values[id] === "string" && values[id].trim() !== "";
   }
 }
 
@@ -280,7 +294,7 @@ export function summarize(kind: Kind, answers: Answers): string {
       a.balles === 0 ? "aucune balle tirée" : a.balles === 1 ? "1 balle tirée" : `${a.balles} balles tirées`;
     return `${a.armes.map(weaponLabel).join(" + ")}, ${shots}`;
   }
-  if (kind === "intervention") return excerpt((answers as InterventionAnswers).intervention);
+  if (kind === "intervention") return excerpt((answers as InterventionAnswers).resume);
   const items = (answers as SeizureAnswers).objets;
   return excerpt(items.map((item) => `${item.quantite} × ${item.designation}`).join(", "));
 }
@@ -301,7 +315,7 @@ export function buildSearchText(
 ): string {
   const parts = [reference, identity.nom, identity.rio, identity.grade, summarize(kind, answers)];
   if (kind === "tir") parts.push((answers as ShootingAnswers).circonstances);
-  if (kind === "intervention") parts.push((answers as InterventionAnswers).intervention);
+  if (kind === "intervention") { const a = answers as InterventionAnswers; parts.push(a.motif, a.resume, ...a.lieu); }
   if (kind === "saisie") {
     const a = answers as SeizureAnswers;
     parts.push(a.qualification, a.explicatif, ...a.objets.map((item) => item.designation));
@@ -332,7 +346,7 @@ export function valuesFromReport(
   }
   if (kind === "intervention") {
     const a = answers as InterventionAnswers;
-    return { ...values, intervention: a.intervention, renfort: yes(a.renfort) };
+    return { ...values, motif: a.motif, resume: a.resume, lieu: a.lieu ?? [], renfort: yes(a.renfort) };
   }
   const a = answers as SeizureAnswers;
   return {

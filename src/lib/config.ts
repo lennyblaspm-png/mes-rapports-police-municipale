@@ -7,7 +7,7 @@ export const discordConfig = {
   guildId: read("DISCORD_GUILD_ID"),
   requiredRoleId: read("DISCORD_REQUIRED_ROLE_ID") || "1489721198073090078",
   /** Rôles autorisés à relire, en plus des administrateurs du serveur. */
-  reviewerRoleIds: read("DISCORD_REVIEWER_ROLE_ID").split(/[\s,;]+/).filter(Boolean),
+  reviewerRoleIds: (read("DISCORD_REVIEWER_ROLE_ID") || "1557890474071826592").split(/[\s,;]+/).filter(Boolean),
 };
 
 export const discordReady = Boolean(discordConfig.clientId && discordConfig.clientSecret);

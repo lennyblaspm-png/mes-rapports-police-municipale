@@ -22,7 +22,7 @@ export function ReportAnswers({ report }: { report: ReportDetail }) {
           key={question.id}
           number={index + 1}
           question={{ ...question, optional: undefined }}
-          long={["circonstances", "intervention", "explicatif", "objets"].includes(question.id)}
+          long={["circonstances", "intervention", "resume", "explicatif", "objets"].includes(question.id)}
         >
           {answers[question.id]}
         </QuestionBox>
@@ -67,7 +67,9 @@ function answersOf(report: ReportDetail): Partial<Record<QuestionId, ReactNode>>
     const a = report.answers as InterventionAnswers;
     return {
       ...common,
-      intervention: <Text>{a.intervention}</Text>,
+      motif: <Text>{a.motif}</Text>,
+      resume: <Text>{a.resume}</Text>,
+      lieu: <Boxes options={a.lieu.map((label) => ({ label, on: true }))} />,
       renfort: <YesNo value={a.renfort} />,
     };
   }
