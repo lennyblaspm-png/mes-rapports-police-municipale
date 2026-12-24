@@ -2,6 +2,7 @@ import { apiMember } from "@/lib/guard";
 import { jsonError, readJson } from "@/lib/http";
 import { asKind } from "@/lib/reports/kinds";
 import { FieldError, createReport } from "@/lib/reports/store";
+import { notifyReport } from "@/lib/webhooks";
 import { isUuid, parseReport } from "@/lib/reports/validate";
 
 const INCOMPLETE = "Certaines réponses manquent ou sont à corriger.";
@@ -19,6 +20,7 @@ export async function POST(request: Request) {
 
   try {
     const report = await createReport(user, kind, parsed.value, isUuid(body.id) ? body.id : null);
+    await notifyReport(kind, report.reference, report.id, request.headers);
     return Response.json({ id: report.id, reference: report.reference }, { status: 201 });
   } catch (error) {
     if (error instanceof FieldError) return jsonError(422, INCOMPLETE, error.fields);
