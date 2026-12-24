@@ -15,6 +15,7 @@ const signature = Mrs_Saint_Delafield({
 export const metadata: Metadata = {
   title: { default: "Rapports — Police municipale", template: "%s | Rapports PM" },
   description: "Dépôt sécurisé des rapports de tir, d’intervention et de saisie.",
+  icons: { icon: "/logos/police-municipale.png", apple: "/logos/police-municipale.png" },
   robots: { index: false, follow: false },
 };
 
