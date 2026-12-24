@@ -1,5 +1,4 @@
 import type { Kind } from "./reports/types";
-import { KINDS } from "./reports/kinds";
 import { publicOrigin } from "./http";
 
 const ENV: Record<Kind, string> = {
@@ -24,17 +23,18 @@ export async function notifyReport(kind: Kind, reference: string, id: string, he
   const url = process.env[ENV[kind]]?.trim();
   if (!url || !validWebhook(url)) return;
   const origin = publicOrigin(headers);
+  const reportType: Record<Kind, string> = {
+    tir: "de tir",
+    intervention: "d’intervention",
+    saisie: "de saisie",
+  };
   try {
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        embeds: [{
-          title: `Nouveau ${KINDS[kind].title.toLocaleLowerCase("fr-FR")}`,
-          description: `Référence **${reference}**\n[Ouvrir le rapport dans le registre](${origin}/rapports/${id})`,
-          color: 0x26366c,
-        }],
-        allowed_mentions: { parse: [] },
+        content: `📝 Un nouveau rapport ${reportType[kind]} est apparu.\n<@&1489721119312445512> <@&1489721106184016022>\n[Ouvrir le rapport ${reference}](${origin}/rapports/${id})`,
+        allowed_mentions: { parse: [], roles: ["1489721119312445512", "1489721106184016022"] },
       }),
       signal: AbortSignal.timeout(5000),
       cache: "no-store",

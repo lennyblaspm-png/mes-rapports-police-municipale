@@ -37,7 +37,7 @@ export default async function WebhooksPage() {
           <li>Dans Vercel, ouvre <strong>Settings → Environment Variables</strong> du projet.</li>
           <li>Ajoute la variable correspondante ci-dessus avec l’URL, pour <strong>Production</strong>, puis redéploie.</li>
         </ol>
-        <p className="mt-4 border-l-4 border-stylo pl-3">Discord reçoit le type de rapport, sa référence et un lien vers le registre. Le nom, le RIO et le contenu du rapport ne sont pas envoyés au webhook.</p>
+        <p className="mt-4 border-l-4 border-stylo pl-3">À chaque dépôt, Discord affiche le type du nouveau rapport, mentionne les rôles 1489721119312445512 et 1489721106184016022, puis donne le lien du rapport. Le nom, le RIO et le contenu ne sont pas envoyés.</p>
         <p className="mt-3 text-sm text-encre-douce">Ne partage jamais une URL de webhook : elle permet de publier dans le salon.</p>
       </section>
     </div>

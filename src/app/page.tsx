@@ -2,7 +2,6 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Brand } from "@/components/brand";
 import { DiscordLogin } from "@/components/login/discord-login";
-import { RedirectAddress } from "@/components/login/redirect-address";
 import { SetupNotice } from "@/components/login/setup-notice";
 import { SheetStack } from "@/components/login/sheet-stack";
 import { discordConfig, discordReady } from "@/lib/config";
@@ -54,21 +53,6 @@ export default async function LoginPage({
             <div className="mt-8">
               <DiscordLogin ready={discordReady} next={next} />
             </div>
-
-            {discordReady && (
-              <details open className="mt-6 max-w-md">
-                <summary className="lien w-fit list-none">
-                  Discord affiche «&nbsp;redirect_uri&nbsp;» invalide&nbsp;?
-                </summary>
-                <div className="notice mt-3 p-4">
-                  <p>
-                    L’adresse du site n’est pas encore déclarée. Un responsable doit ajouter celle-ci
-                    dans l’application Discord, onglet OAuth2, rubrique Redirects.
-                  </p>
-                  <RedirectAddress serverOrigin={origin} />
-                </div>
-              </details>
-            )}
 
             {!discordReady && (
               <form action="/api/auth/demo" method="post" className="mt-10">
