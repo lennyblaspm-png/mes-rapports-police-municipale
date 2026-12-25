@@ -18,7 +18,7 @@ const TABS: { status: Status | null; label: string }[] = [
   { status: null, label: "Tous" },
   { status: "depose", label: "Déposés" },
   { status: "a_corriger", label: "À corriger" },
-  { status: "valide", label: "Validés" },
+  { status: "valide", label: "Approuvés par la direction" },
 ];
 
 export default async function ReportsPage({ searchParams }: { searchParams: Promise<Search> }) {

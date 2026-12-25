@@ -175,5 +175,5 @@ export const GRADES = [
 export const STATUS_LABEL: Record<Status, string> = {
   depose: "Déposé",
   a_corriger: "À corriger",
-  valide: "Validé",
+  valide: "Vu et approuvé par la direction",
 };

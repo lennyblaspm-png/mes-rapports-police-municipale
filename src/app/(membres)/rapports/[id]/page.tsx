@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const STAMP: Record<Status, string> = {
   depose: "DÉPOSÉ",
   a_corriger: "À CORRIGER",
-  valide: "VALIDÉ",
+  valide: "VU ET APPROUVÉ PAR LA DIRECTION",
 };
 
 export default async function ReportPage({ params, searchParams }: Props) {
@@ -142,7 +142,7 @@ function History({ report }: { report: ReportDetail }) {
     { label: "Déposé par", who: report.authorName, when: report.createdAt },
     report.editedAt && { label: "Modifié par", who: report.authorName, when: report.editedAt },
     report.reviewedAt && {
-      label: report.status === "valide" ? "Validé par" : "Renvoyé par",
+      label: report.status === "valide" ? "Vu et approuvé par la direction" : "Renvoyé par",
       who: report.reviewerName ?? "un responsable",
       when: report.reviewedAt,
     },
