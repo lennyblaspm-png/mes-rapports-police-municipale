@@ -7,8 +7,8 @@ export function NavLinks({ toReview, isReviewer }: { toReview: number; isReviewe
   const pathname = usePathname();
   const links = [
     { href: "/deposer", label: "Déposer", badge: 0 },
+    { href: "/rapports", label: "Rapports", badge: isReviewer ? toReview : 0 },
     ...(isReviewer ? [
-      { href: "/rapports", label: "Rapports", badge: toReview },
       { href: "/statistiques", label: "Statistiques", badge: 0 },
       { href: "/webhooks", label: "Webhooks", badge: 0 },
     ] : []),

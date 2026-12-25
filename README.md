@@ -1,6 +1,6 @@
 # Rapports — Police municipale
 
-Application privée de dépôt et de suivi des rapports de tir, d’intervention et de saisie. Les membres se connectent avec Discord ; le rôle `1489721198073090078` est requis. Les rôles `1489721106184016022` et `1489721119312445512` peuvent consulter le panel de direction et relire les rapports.
+Application privée de dépôt et de suivi des rapports de tir, d’intervention et de saisie. Les membres se connectent avec Discord ; le rôle `1489721198073090078` est requis. Tous les membres peuvent consulter et modifier leurs propres rapports. Les rôles `1489721106184016022` et `1489721119312445512` peuvent consulter la vue d’ensemble et les rapports de toute l’unité.
 
 ## Variables d’environnement
 

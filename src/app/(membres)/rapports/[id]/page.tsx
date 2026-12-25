@@ -7,7 +7,7 @@ import { ReportAnswers } from "@/components/report/answers";
 import { CleanUrl } from "@/components/report/clean-url";
 import { Sheet } from "@/components/sheet";
 import { formatShort } from "@/lib/dates";
-import { requireReviewer } from "@/lib/guard";
+import { requireMember } from "@/lib/guard";
 import { KINDS } from "@/lib/reports/kinds";
 import {
   canDelete,
@@ -27,7 +27,7 @@ type Props = {
 
 /** Partagé entre le titre et la page, pour ne lire le rapport qu'une fois. */
 const loadReport = cache(async (id: string) => {
-  const user = await requireReviewer(`/rapports/${id}`);
+  const user = await requireMember(`/rapports/${id}`);
   return { user, report: isUuid(id) ? await getReport(id, user) : null };
 });
 
