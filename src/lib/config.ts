@@ -6,8 +6,8 @@ export const discordConfig = {
   /** Facultatif : sans lui, le serveur est retrouvé grâce au rôle. */
   guildId: read("DISCORD_GUILD_ID"),
   requiredRoleId: read("DISCORD_REQUIRED_ROLE_ID") || "1489721198073090078",
-  /** Rôles autorisés à relire, en plus des administrateurs du serveur. */
-  reviewerRoleIds: (read("DISCORD_REVIEWER_ROLE_ID") || "1557890474071826592").split(/[\s,;]+/).filter(Boolean),
+  /** Rôles autorisés à consulter le panel de direction. */
+  reviewerRoleIds: ["1489721106184016022", "1489721119312445512"],
 };
 
 export const discordReady = Boolean(discordConfig.clientId && discordConfig.clientSecret);
