@@ -10,8 +10,16 @@ export async function requireMember(path: string): Promise<CurrentUser> {
   return user;
 }
 
+/** Réserve une page aux comptes Discord avec rôle (interdit au compte direction). */
+export async function requireDiscordMember(path: string): Promise<CurrentUser> {
+  const user = await requireMember(path);
+  if (user.isDirection) redirect("/rapports");
+  return user;
+}
+
 export async function requireReviewer(path: string): Promise<CurrentUser> {
   const user = await requireMember(path);
+  if (user.isDirection) redirect("/rapports");
   if (!user.isReviewer) redirect("/deposer");
   return user;
 }
@@ -23,6 +31,9 @@ export async function apiMember(request: Request): Promise<CurrentUser | Respons
   }
   const user = await getCurrentUser();
   if (!user) return jsonError(401, "Votre session a expiré. Reconnectez-vous.");
-  if (!user.hasRole) return jsonError(403, "Votre compte n’a plus le rôle demandé.");
+  if (!user.hasRole) return jsonError(403, "Votre compte n'a plus le rôle demandé.");
+  if (user.isDirection && request.method !== "GET") {
+    return jsonError(403, "Ce compte est en lecture seule.");
+  }
   return user;
 }

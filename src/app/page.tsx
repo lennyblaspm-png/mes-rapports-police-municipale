@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Brand } from "@/components/brand";
+import { DirectionLogin } from "@/components/login/direction-login";
 import { DiscordLogin } from "@/components/login/discord-login";
 import { SetupNotice } from "@/components/login/setup-notice";
 import { SheetStack } from "@/components/login/sheet-stack";
@@ -12,8 +13,9 @@ const ERRORS: Record<string, string> = {
   annule: "Connexion annulée. Vous pouvez réessayer quand vous voulez.",
   expire: "La connexion a expiré. Recommencez.",
   identifiants:
-    "Discord refuse les identifiants de l’application. Vérifiez DISCORD_CLIENT_ID et DISCORD_CLIENT_SECRET.",
+    "Discord refuse les identifiants de l'application. Vérifiez DISCORD_CLIENT_ID et DISCORD_CLIENT_SECRET.",
   discord: "Discord ne répond pas correctement. Réessayez dans un instant.",
+  identifiants_direction: "Identifiant ou mot de passe incorrect.",
 };
 
 export default async function LoginPage({
@@ -24,9 +26,10 @@ export default async function LoginPage({
   const { suite, erreur } = await searchParams;
   const next = safePath(suite);
   const user = await getCurrentUser();
-  if (user) redirect(user.hasRole ? (next ?? "/deposer") : "/acces-refuse");
+  if (user) redirect(user.isDirection ? (next ?? "/rapports") : (user.hasRole ? (next ?? "/deposer") : "/acces-refuse"));
 
   const error = erreur ? ERRORS[erreur] : undefined;
+  const directionError = erreur === "identifiants_direction" ? error : undefined;
   const origin = publicOrigin(await headers());
 
   return (
@@ -42,9 +45,9 @@ export default async function LoginPage({
             <p className="mt-6 max-w-md text-xl leading-snug text-brume">
               {next && !error
                 ? "Connectez-vous pour ouvrir la page demandée."
-                : "Connectez-vous avec le compte Discord qui porte le rôle de l’unité."}
+                : "Connectez-vous avec le compte Discord qui porte le rôle de l'unité."}
             </p>
-            {error && (
+            {error && !directionError && (
               <p className="erreur mt-5" role="alert">
                 {error}
               </p>
@@ -53,6 +56,8 @@ export default async function LoginPage({
             <div className="mt-8">
               <DiscordLogin ready={discordReady} next={next} />
             </div>
+
+            <DirectionLogin next={next} error={directionError} />
 
             {!discordReady && (
               <form action="/api/auth/demo" method="post" className="mt-10">

@@ -103,7 +103,7 @@ export async function discardUpload(id: string, ownerId: string) {
 
 export async function canWatch(file: Attachment, user: CurrentUser): Promise<boolean> {
   if (file.ownerId === user.id) return true;
-  if (!user.isReviewer || !file.reportId) return false;
+  if ((!user.isReviewer && !user.isDirection) || !file.reportId) return false;
   const [report] = await db
     .select({ isDemo: reports.isDemo })
     .from(reports)

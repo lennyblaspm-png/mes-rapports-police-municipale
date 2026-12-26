@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ReportForm } from "@/components/form/report-form";
 import { maxVideoBytes } from "@/lib/config";
 import { dateToParisInput } from "@/lib/dates";
-import { requireMember } from "@/lib/guard";
+import { requireDiscordMember } from "@/lib/guard";
 import { personName } from "@/lib/names";
 import { KINDS, asKind } from "@/lib/reports/kinds";
 import { emptyValues } from "@/lib/reports/validate";
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function NewReportPage({ params }: Props) {
   const kind = asKind((await params).kind);
   if (!kind) notFound();
-  const user = await requireMember(`/deposer/${kind}`);
+  const user = await requireDiscordMember(`/deposer/${kind}`);
 
   const initial = emptyValues(dateToParisInput(new Date()), user.identity);
   // Premier rapport : le pseudo du serveur Discord sert de point de départ.

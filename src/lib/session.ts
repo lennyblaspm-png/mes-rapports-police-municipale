@@ -9,6 +9,7 @@ import { readMembership } from "./discord";
 import type { Identity } from "./reports/types";
 
 const COOKIE = "registre_session";
+const DIRECTION_COOKIE = "registre_direction";
 const RECHECK_AFTER = 10 * 60_000;
 const RETRY_AFTER = 60_000;
 
@@ -23,7 +24,25 @@ export type CurrentUser = {
   /** Relit les rapports de toute l'unité. */
   isReviewer: boolean;
   isDemo: boolean;
+  /** Compte direction : accès lecture seule aux rapports, sans Discord. */
+  isDirection: boolean;
   identity: Identity | null;
+};
+
+// ---------------------------------------------------------------------------
+// Compte direction (login identifiant/mot de passe, sans Discord, sans DB)
+// ---------------------------------------------------------------------------
+
+const DIRECTION_USER: CurrentUser = {
+  id: "direction",
+  username: "direction",
+  displayName: "Direction",
+  avatarUrl: null,
+  hasRole: true,
+  isReviewer: false,
+  isDemo: false,
+  isDirection: true,
+  identity: null,
 };
 
 function toCurrentUser(user: UserRow): CurrentUser {
@@ -37,6 +56,7 @@ function toCurrentUser(user: UserRow): CurrentUser {
     hasRole: user.hasRole,
     isReviewer: user.hasRole && user.isReviewer,
     isDemo: user.isDemo,
+    isDirection: false,
     identity:
       user.agentName && user.rio && user.grade
         ? { nom: user.agentName, rio: user.rio, grade: user.grade }
@@ -110,8 +130,17 @@ async function withFreshRole(
   return fresh ?? null;
 }
 
+const DIRECTION_MARK = "direction";
+
+function readDirectionCookie(value: string | undefined): boolean {
+  return Boolean(value) && unseal(value!) === DIRECTION_MARK;
+}
+
 /** Utilisateur connecté, lu une seule fois par requête. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  const directionToken = (await cookies()).get(DIRECTION_COOKIE)?.value;
+  if (readDirectionCookie(directionToken)) return DIRECTION_USER;
+
   const session = await readSession();
   const user = session && (await withFreshRole(session, false));
   return user ? toCurrentUser(user) : null;
@@ -158,4 +187,33 @@ export async function endSession(https: boolean): Promise<void> {
   const token = store.get(COOKIE)?.value;
   if (token) await db.delete(sessions).where(eq(sessions.tokenHash, sha256(token)));
   store.set(COOKIE, "", { ...cookieOptions(!discordReady, https), maxAge: 0 });
+}
+
+export async function startDirectionSession(options: {
+  https: boolean;
+  lifetimeSeconds: number;
+}): Promise<void> {
+  (await cookies()).set(DIRECTION_COOKIE, seal(DIRECTION_MARK), {
+    httpOnly: true,
+    path: "/",
+    secure: options.https,
+    sameSite: "lax",
+    maxAge: options.lifetimeSeconds,
+  });
+}
+
+export async function endDirectionSession(https: boolean): Promise<void> {
+  const store = await cookies();
+  store.set(DIRECTION_COOKIE, "", {
+    httpOnly: true,
+    path: "/",
+    secure: https,
+    sameSite: "lax",
+    maxAge: 0,
+  });
+}
+
+export async function getDirectionUser(): Promise<CurrentUser | null> {
+  const token = (await cookies()).get(DIRECTION_COOKIE)?.value;
+  return readDirectionCookie(token) ? DIRECTION_USER : null;
 }

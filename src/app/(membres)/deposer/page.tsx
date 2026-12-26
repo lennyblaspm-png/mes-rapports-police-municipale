@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Ledger } from "@/components/ledger";
-import { requireMember } from "@/lib/guard";
+import { requireDiscordMember } from "@/lib/guard";
 import { KIND_LIST } from "@/lib/reports/kinds";
 import { listReports } from "@/lib/reports/store";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Déposer un rapport" };
 const LATEST = { kind: null, status: null, q: "", page: 1, pageSize: 5 };
 
 export default async function DepositPage() {
-  const user = await requireMember("/deposer");
+  const user = await requireDiscordMember("/deposer");
   const [mine, pending] = await Promise.all([
     listReports(user, { ...LATEST, mine: true }),
     user.isReviewer

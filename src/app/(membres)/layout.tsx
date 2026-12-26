@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Brand } from "@/components/brand";
+import { DirectionLogoutForm } from "@/components/member/direction-logout-form";
 import { LogoutForm } from "@/components/member/logout-form";
 import { NavLinks } from "@/components/member/nav-links";
 import { initialsOf } from "@/lib/names";
@@ -19,16 +20,24 @@ export default async function MembersLayout({ children }: { children: ReactNode 
         {user.isDemo && <DemoBar user={user} />}
         <div className="mx-auto flex max-w-6xl items-center gap-5 px-4 py-4 sm:gap-10 sm:px-8">
           <Link
-            href="/deposer"
+            href={user.isDirection ? "/rapports" : "/deposer"}
             aria-label="Registre, accueil"
             className="max-sm:[&_.titre]:sr-only"
           >
             <Brand />
           </Link>
-          <NavLinks toReview={user.isReviewer ? await countToReview(user) : 0} isReviewer={user.isReviewer} />
+          <NavLinks
+            toReview={user.isReviewer ? await countToReview(user) : 0}
+            isReviewer={user.isReviewer}
+            isDirection={user.isDirection}
+          />
           <div className="ml-auto flex items-center gap-4">
-            <Avatar user={user} />
-            <LogoutForm />
+            {!user.isDirection && <Avatar user={user} />}
+            {user.isDirection ? (
+              <DirectionLogoutForm />
+            ) : (
+              <LogoutForm />
+            )}
           </div>
         </div>
       </header>

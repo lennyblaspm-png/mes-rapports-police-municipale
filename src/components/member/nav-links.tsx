@@ -3,16 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export function NavLinks({ toReview, isReviewer }: { toReview: number; isReviewer: boolean }) {
+export function NavLinks({
+  toReview,
+  isReviewer,
+  isDirection,
+}: {
+  toReview: number;
+  isReviewer: boolean;
+  isDirection: boolean;
+}) {
   const pathname = usePathname();
-  const links = [
-    { href: "/deposer", label: "Déposer", badge: 0 },
-    { href: "/rapports", label: "Rapports", badge: isReviewer ? toReview : 0 },
-    ...(isReviewer ? [
-      { href: "/statistiques", label: "Statistiques", badge: 0 },
-      { href: "/webhooks", label: "Webhooks", badge: 0 },
-    ] : []),
-  ];
+
+  const links = isDirection
+    ? [{ href: "/rapports", label: "Rapports", badge: 0 }]
+    : [
+        { href: "/deposer", label: "Déposer", badge: 0 },
+        { href: "/rapports", label: "Rapports", badge: isReviewer ? toReview : 0 },
+        ...(isReviewer
+          ? [
+              { href: "/statistiques", label: "Statistiques", badge: 0 },
+              { href: "/webhooks", label: "Webhooks", badge: 0 },
+            ]
+          : []),
+      ];
+
   return (
     <nav className="flex gap-5 sm:gap-7" aria-label="Navigation principale">
       {links.map((link) => {

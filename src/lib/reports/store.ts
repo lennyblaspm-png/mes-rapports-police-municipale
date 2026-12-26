@@ -36,7 +36,7 @@ export class FieldError extends Error {
 type Rights = Pick<Report, "authorId" | "status">;
 
 export const canRead = (report: Rights, user: CurrentUser) =>
-  report.authorId === user.id || user.isReviewer;
+  report.authorId === user.id || user.isReviewer || user.isDirection;
 
 export const canEdit = (report: Rights, user: CurrentUser) =>
   report.authorId === user.id && report.status !== "valide";
@@ -276,9 +276,10 @@ export type ListQuery = {
 };
 
 function scopeOf(user: CurrentUser, mine: boolean) {
+  const seesUnit = user.isDirection || (user.isReviewer && !mine);
   return and(
     eq(reports.isDemo, user.isDemo),
-    mine || !user.isReviewer ? eq(reports.authorId, user.id) : undefined,
+    seesUnit ? undefined : eq(reports.authorId, user.id),
   );
 }
 

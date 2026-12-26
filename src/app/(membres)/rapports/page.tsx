@@ -30,7 +30,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const kind = asKind(raw.type);
   const status = asStatus(raw.statut);
   const q = (asked.get("q") ?? "").slice(0, 100);
-  const mine = user.isReviewer && raw.miens === "1";
+  const mine = user.isReviewer && !user.isDirection && raw.miens === "1";
+  const seesUnit = user.isDirection || (user.isReviewer && !mine);
   const page = Math.max(1, Math.min(10_000, Number.parseInt(asked.get("page") ?? "1", 10) || 1));
 
   const result = await listReports(user, { kind, status, q, page, pageSize: PAGE_SIZE, mine });
@@ -55,7 +56,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   return (
     <div>
       <h1 className="titre px-4 pt-4 pb-6 text-[clamp(3.25rem,9vw,5.5rem)] sm:px-0">
-        {user.isReviewer && !mine ? "Rapports de l’unité" : "Mes rapports"}
+        {seesUnit ? "Rapports de l’unité" : "Mes rapports"}
       </h1>
 
       <div className="space-y-4 px-4 pb-5 sm:px-0">
@@ -112,7 +113,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       </div>
 
       {result.items.length > 0 ? (
-        <Ledger items={result.items} showAgent={user.isReviewer && !mine} />
+        <Ledger items={result.items} showAgent={seesUnit} />
       ) : (
         <div className="notice px-5 py-10 text-lg">
           {filtered ? (
@@ -122,6 +123,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
                 Tout afficher
               </Link>
             </>
+          ) : user.isDirection ? (
+            "Aucun rapport pour l’instant."
           ) : (
             <>
               Aucun rapport pour l’instant.{" "}
