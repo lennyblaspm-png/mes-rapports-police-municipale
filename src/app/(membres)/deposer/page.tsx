@@ -26,7 +26,7 @@ export default async function DepositPage() {
           Quel rapport déposez-vous&nbsp;?
         </h1>
         <ul className="grid gap-4 px-4 sm:px-0 md:grid-cols-3 md:gap-5">
-          {KIND_LIST.map((def) => (
+          {KIND_LIST.filter((def) => def.slug !== "intervention").map((def) => (
             <li key={def.slug}>
               <Link
                 href={`/deposer/${def.slug}`}
